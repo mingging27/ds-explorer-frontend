@@ -1,96 +1,37 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import Header from "../components/Header";
 import NoticeItem from "../components/NoticeItem";
 import Filter from "../components/Filter/Filter";
-import recruit1 from "../img/tempData/recruit1.png";
-import recruit2 from "../img/tempData/recruit2.png";
-import recruit3 from "../img/tempData/recruit3.png";
-import recruit4 from "../img/tempData/recruit4.png";
-import recruit11 from "../img/tempData/11.png";
-import recruit22 from "../img/tempData/22.png";
-import recruit33 from "../img/tempData/33.png";
-import recruit44 from "../img/tempData/44.png";
-import recruit55 from "../img/tempData/55.png";
-import recruit66 from "../img/tempData/66.png";
+import { API_BASE_URL, USE_MOCK } from "../lib/api";
+import { mockRecruits } from "../data/mockData";
+import fallbackImage from "../img/clubExample.png";
 import "../styles/Recruit.css";
 
 function Recruit() {
-  // 임시 데이터 설정
-  const [recruitData] = useState([
-    {
-      id: 1,
-      images: [{ image_url: recruit1 }],
-      club_code: "멋쟁이사자처럼",
-      d_day: 5,
-      title: "🦁 12기 아기사자 모집 안내",
-    },
-    {
-      id: 2,
-      images: [{ image_url: recruit2 }],
-      club_code: "운향극예술 연구회",
-      d_day: 3,
-      title: "🎭 연극 멤버 모집 공고",
-    },
-    {
-      id: 3,
-      images: [{ image_url: recruit3 }],
-      club_code: "P.I.C.E",
-      d_day: 7,
-      title: "📸 사진 동아리 신입 모집",
-    },
-    {
-      id: 4,
-      images: [{ image_url: recruit4 }],
-      club_code: "SoulLy",
-      d_day: 10,
-      title: "🎶 보컬 연습생 모집",
-    },
-    {
-      id: 5,
-      images: [{ image_url: recruit11 }],
-      club_code: "운현극예술 연구회",
-      d_day: 8,
-      title: "🎭 신규 연극 멤버 모집",
-    },
-    {
-      id: 6,
-      images: [{ image_url: recruit22 }],
-      club_code: "M.O.D.s",
-      d_day: 2,
-      title: "🎶 댄스 팀원 모집",
-    },
-    {
-      id: 7,
-      images: [{ image_url: recruit33 }],
-      club_code: "카들레아",
-      d_day: 12,
-      title: "🌸 플로리스트 클래스 모집",
-    },
-    {
-      id: 8,
-      images: [{ image_url: recruit44 }],
-      club_code: "F.O.R.K",
-      d_day: 9,
-      title: "🍴 요리 동아리 신입 모집",
-    },
-    {
-      id: 9,
-      images: [{ image_url: recruit55 }],
-      club_code: "솔바람",
-      d_day: 1,
-      title: "🎤 라이브 밴드 멤버 모집",
-    },
-    {
-      id: 10,
-      images: [{ image_url: recruit66 }],
-      club_code: "운현극예술 연구회",
-      d_day: 4,
-      title: "🎭 창작 연극팀 신입 모집",
-    },
-  ]);
+  const [recruitData, setRecruitData] = useState(USE_MOCK ? mockRecruits : []);
+  const [loading, setLoading] = useState(!USE_MOCK);
+  const [error, setError] = useState(null);
 
-  const [loading] = useState(false);
-  const [error] = useState(null);
+  useEffect(() => {
+    if (USE_MOCK) return;
+    const fetchData = async () => {
+      const token = localStorage.getItem("token");
+      try {
+        const response = await axios.get(`${API_BASE_URL}/recruit/`, {
+          headers: token ? { Authorization: `Token ${token}` } : {},
+        });
+        setRecruitData(response.data.result || []);
+      } catch (err) {
+        console.error("모집 공고 불러오기 실패:", err.response?.data || err.message);
+        setError("모집 공고 데이터를 불러오지 못했습니다.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+
   const [currentPage, setCurrentPage] = useState(0);
   const itemsPerPage = 8;
 
@@ -139,7 +80,8 @@ function Recruit() {
               currentItems.map((item) => (
                 <NoticeItem
                   key={item.id}
-                  image={item.images[0].image_url}
+                  id={item.id}
+                  image={item.images && item.images.length > 0 ? item.images[0].image_url : fallbackImage}
                   clubName={item.club_code || "동아리"}
                   deadline={`D-${item.d_day}`}
                   title={item.title}

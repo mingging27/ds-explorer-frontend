@@ -1,66 +1,52 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import "../styles/News.css";
 import SessionItem from "../components/SessionItem";
-import exampleImage1 from "../img/tempData/news1.png";
-import exampleImage2 from "../img/tempData/news2.png";
-import exampleImage3 from "../img/tempData/news3.png";
-import exampleImage4 from "../img/tempData/news4.png";
-import exampleImage5 from "../img/tempData/news5.png";
+import { API_BASE_URL, USE_MOCK, mediaUrl } from "../lib/api";
+import { mockNews } from "../data/mockData";
+import fallbackImage from "../img/clubExample.png";
+
+const STATUS_STYLE = {
+  News_to_come: { label: "참여가능", color: "rgba(0, 111, 238, 0.6)" },
+  News_past: { label: "완료활동", color: "rgba(245, 165, 36, 0.6)" },
+};
+
+// 백엔드 /news/ 응답을 화면에서 쓰는 모양으로 바꿉니다.
+const toSessionItem = (news) => {
+  const style = STATUS_STYLE[news.news_type] || STATUS_STYLE.News_past;
+  const date = news.created_at ? news.created_at.slice(0, 10).replaceAll("-", ".") : "";
+  return {
+    id: news.id,
+    image: news.images && news.images.length > 0 ? mediaUrl(news.images[0]) : fallbackImage,
+    title: news.title,
+    category: news.club_code,
+    content: news.content,
+    status: `${style.label} ${date}`.trim(),
+    statusColor: style.color,
+  };
+};
 
 function News() {
-  const sessionData = [
-    {
-      id: 1,
-      image: exampleImage1,
-      title: "멋쟁이사자처럼, '사계(개)절' 프로젝트 데모데이 및 수료식 성료!",
-      category: "IT | 멋쟁이사자처럼",
-      content:
-        "2024년 2학기, 멋쟁이사자처럼 동아리의 '사계(개)절' 프로젝트가 성공적으로 마무리되었습니다.",
-      status: "완료활동 2024.12.19",
-      statusColor: "rgba(245, 165, 36, 0.6)",
-    },
-    {
-      id: 2,
-      image: exampleImage2,
-      title: "2024 F.O.R.K 2nd Homecoming  “For.kids” 🎸🎤🔥",
-      category: "공연·음악 | F.O.R.K",
-      content:
-        "덕성여대 중앙락밴드 F.O.R.K의 졸업생과 메인 기수가 함께하는 두 번째 홈커밍에 여러분을 초대합니다!",
-      status: "참여가능 2024.11.25",
-      statusColor: "rgba(0, 111, 238, 0.6)",
-    },
-    {
-      id: 3,
-      image: exampleImage3,
-      title:
-        "🎬 월제 16회 소울라이 정기공연 X 영화제 🎭 ~ DSFF: Duksung Soully Film Festival ~!",
-      category: "공연·음악 | soully",
-      content:
-        "📢 2024년, 영화 같은 특별한 춤의 세계로 초대합니다! 왁킹, 락킹, 하우스 등 다양한 무대를 만나보세요.",
-      status: "참여가능 2024.11.25",
-      statusColor: "rgba(0, 111, 238, 0.6)",
-    },
-    {
-      id: 4,
-      image: exampleImage4,
-      title: "교내 전시회 ‘겨울 빛’ 개최",
-      category: "예술·창작 | 한빛",
-      content:
-        "덕성여자대학교 사진동아리 ‘한빛’이 도서관 전시실에서 ‘청춘의 한 순간’을 주제로 전시회를 엽니다.",
-      status: "참여가능 2024.11.20",
-      statusColor: "rgba(0, 111, 238, 0.6)",
-    },
-    {
-      id: 5,
-      image: exampleImage5,
-      title: "필름소피 팟캐스트 <ep.22 최악의 영화>",
-      category: "예술·창작 | 필름소피",
-      content:
-        "덕성여자대학교 영상영화제작동아리 필름소피의 팟캐스트 스물두 번째 에피소드가 업로드되었습니다.",
-      status: "완료활동 2024.11.9",
-      statusColor: "rgba(245, 165, 36, 0.6)",
-    },
-  ];
+  const [sessionData, setSessionData] = useState(USE_MOCK ? mockNews : []);
+  const [loading, setLoading] = useState(!USE_MOCK);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    if (USE_MOCK) return;
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(`${API_BASE_URL}/news/`);
+        const list = response.data.results || response.data || [];
+        setSessionData(list.map(toSessionItem));
+      } catch (err) {
+        console.error("소식 불러오기 실패:", err);
+        setError("소식을 불러오지 못했습니다.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
 
   const itemsPerPage = 5;
   const [currentPage, setCurrentPage] = useState(0);
@@ -82,9 +68,13 @@ function News() {
           </p>
         </div>
         <div className="session-list">
+          {loading && <div>로딩 중...</div>}
+          {error && <div>{error}</div>}
+          {!loading && !error && sessionData.length === 0 && <div>소식이 없습니다.</div>}
           {currentItems.map((news) => (
             <SessionItem
               key={news.id}
+              id={news.id}
               image={news.image}
               title={news.title}
               category={news.category}

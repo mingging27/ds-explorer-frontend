@@ -12,6 +12,8 @@ import recruitIcon from '../img/recruitIcon.png';
 import newsIcon from '../img/newsIcon.png';
 import clubIcon from '../img/clubIcon.png';
 import scrapIcon from '../img/scrapIcon.png';
+import scrapExample from "../img/scrapExample.png";
+import clubExample from "../img/clubExample.png";
 import clubHeartIcon from '../img/clubHeartIcon.png';
 
 function Profile() {
@@ -21,13 +23,13 @@ function Profile() {
 
   // 예제 데이터
   const placeholderScrapAnnouncements = [
-    { image: 'https://via.placeholder.com/150', clubName: '동아리 A', announcementTitle: '모집 공고 A' },
-    { image: 'https://via.placeholder.com/150', clubName: '동아리 B', announcementTitle: '모집 공고 B' },
+    { image: scrapExample, clubName: '동아리 A', announcementTitle: '모집 공고 A' },
+    { image: scrapExample, clubName: '동아리 B', announcementTitle: '모집 공고 B' },
   ];
 
   const placeholderFavoriteClubs = [
-    { image: 'https://via.placeholder.com/150', clubName: '동아리 C', description: '이 동아리는 ...' },
-    { image: 'https://via.placeholder.com/150', clubName: '동아리 D', description: '이 동아리는 ...' },
+    { image: clubExample, clubName: '동아리 C', description: '이 동아리는 ...' },
+    { image: clubExample, clubName: '동아리 D', description: '이 동아리는 ...' },
   ];
 
   useEffect(() => {
