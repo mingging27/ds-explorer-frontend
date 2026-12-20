@@ -45,3 +45,16 @@
 
 - 개인 저장소의 **문의하기 페이지(Inquiry.jsx)**: 팀 통합(newFE) 때 빠져 최종 앱에 없음.
 - `FE` 브랜치의 `Mypage.css`: 최종 마이페이지는 `Profile.css`를 써서 제외.
+
+## 백엔드 연결 (2026-12-20)
+
+- [likelion-DS-Explorer/back-repo](https://github.com/likelion-DS-Explorer/back-repo)를 복사하지 않고 `backend/`에 git 서브모듈로 연결함 (`main`, 72a03e1, 2024-12-20). 백엔드 코드는 원본 저장소에만 있고, 이 저장소는 그 커밋을 가리키기만 함.
+- 프론트는 `frontend/`로 옮김.
+- 원본 백엔드에 비밀키·DB 비밀번호는 없음. `SECRET_KEY`, `DEBUG`는 `.env`에서 읽고, DB는 SQLite이며 `db.sqlite3`, `media/`는 `.gitignore`에 있음.
+- 서브모듈이라 원본 파일은 고치지 않음. 대신 README 실행 방법에서 Windows 전용 `pywin32`를 빼고 설치하고, `.env`를 직접 만들도록 안내함.
+- 로컬 확인 (Python 3.13): 설치, `migrate`, `runserver` 성공. 프론트와 같은 요청으로 회원가입 → 로그인(토큰 발급) → `GET /news/`, `GET /recruit/`(Token 헤더), `GET /clubs/` 응답 확인. `Bearer` 헤더는 401, `Token` 헤더는 통과해 프론트 수정이 맞았음을 확인.
+- 알아 둘 점: `GET /recruit/`는 로그인해야 응답함. 처음 DB는 비어 있음.
+
+## 원본 공개 여부와 라이선스
+
+- 세 원본 저장소 모두 공개 저장소이고, LICENSE 파일은 없음.

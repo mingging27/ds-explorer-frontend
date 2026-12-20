@@ -1,14 +1,16 @@
 // README용 화면 캡처 스크립트
 //
+// (frontend 폴더에서 실행)
 // 1) 목업 모드로 개발 서버 실행:   REACT_APP_USE_MOCK=true npm start
 // 2) 다른 터미널에서:             npm install --no-save playwright && npx playwright install chromium
 //                                  node scripts/capture-screens.mjs
-// 결과: docs/screenshots/*.png (README가 이 파일들을 참조합니다)
+// 결과: 저장소 루트의 docs/screenshots/*.png (README가 이 파일들을 참조합니다)
 import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
 const BASE = process.env.BASE_URL || "http://localhost:3000";
-const OUT = "docs/screenshots";
+const OUT = fileURLToPath(new URL("../../docs/screenshots/", import.meta.url)); // 저장소 루트의 docs/screenshots
 
 // [파일 이름, 경로, 로그인 상태로 볼지]
 const SCREENS = [
@@ -47,8 +49,8 @@ for (const [name, path, loggedIn] of SCREENS) {
   const page = await context.newPage();
   await page.goto(BASE + path, { waitUntil: "networkidle" });
   await page.waitForTimeout(800);
-  await page.screenshot({ path: `${OUT}/${name}.png` });
-  console.log("saved", `${OUT}/${name}.png`);
+  await page.screenshot({ path: `${OUT}${name}.png` });
+  console.log("saved", `${OUT}${name}.png`);
   await context.close();
 }
 await browser.close();

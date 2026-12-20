@@ -4,7 +4,7 @@
 
 ### 🚀 덕성여대 동아리 탐색·모집 플랫폼 **DS Explorer : 동아리 탐험대**
 
-덕성여대 멋쟁이사자처럼 12기 '사계(개)절' 팀 프로젝트의 **프론트엔드** 정리본입니다.
+덕성여대 멋쟁이사자처럼 12기 '사계(개)절' 팀 프로젝트를 **프론트엔드와 백엔드를 연결한 상태로** 한곳에 모은 정리본입니다.
 
 <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" />
 <img src="https://img.shields.io/badge/React%20Router-CA4245?style=flat-square&logo=reactrouter&logoColor=white" />
@@ -12,13 +12,18 @@
 <img src="https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white" />
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
 <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
+<img src="https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white" />
+<img src="https://img.shields.io/badge/DRF-A30000?style=flat-square&logo=django&logoColor=white" />
 <img src="https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white" />
 
 </div>
 
 > [!NOTE]
-> 이 저장소는 팀 저장소 [likelion-DS-Explorer/DS-Explorer](https://github.com/likelion-DS-Explorer/DS-Explorer)의 프론트 코드를 포트폴리오용으로 한곳에 모은 것입니다.
-> 팀원들의 커밋 이력을 그대로 가져왔고, 다른 팀원이 만든 코드가 함께 들어 있습니다. 누가 무엇을 만들었는지는 [팀 구성과 기여](#-팀-구성과-기여)에 적었습니다.
+> 이 저장소는 팀 저장소 두 곳을 포트폴리오용으로 한곳에 모은 것입니다.
+> - `frontend/` ← [likelion-DS-Explorer/DS-Explorer](https://github.com/likelion-DS-Explorer/DS-Explorer) (`FE_jh` 브랜치 기준)
+> - `backend/` → [likelion-DS-Explorer/back-repo](https://github.com/likelion-DS-Explorer/back-repo)를 **복사하지 않고 git 서브모듈로 연결**했습니다. **백엔드는 팀원 @HeewonJo, @egaeuni의 작업**입니다.
+>
+> 프론트는 팀원 커밋 이력을 그대로 가져와 작성자가 남아 있고, 다른 팀원이 만든 코드가 함께 들어 있습니다. 누가 무엇을 만들었는지는 [팀 구성과 기여](#-팀-구성과-기여)에 적었습니다.
 
 <br>
 
@@ -50,7 +55,7 @@
 
 ## 🖥️ 실제 구현 화면
 
-> 백엔드 없이 목업 데이터로 띄운 화면입니다. ([다시 캡처하는 방법](#-실행-방법))
+> 목업 데이터로 띄운 화면입니다. ([다시 캡처하는 방법](#-실행-방법))
 
 | 메인 | 로그인 | 회원가입 |
 | :--: | :--: | :--: |
@@ -116,27 +121,48 @@
 | 모집 공고 목록 / 작성 / 수정 | `GET /recruit/` · `POST /recruit/` · `PATCH /recruit/{id}/` |
 | 활동 소식 목록 / 상세 / 작성 / 수정 / 삭제 | `GET /news/` · `GET /news/{id}/` · `POST /news/` · `PUT /news/{id}/` · `DELETE /news/{id}/` |
 
-API 서버 주소는 `.env`의 `REACT_APP_API_BASE_URL`로 바꿀 수 있습니다. 동아리 목록과 마이페이지의 스크랩·관심 동아리 영역은 최종 버전에서도 예시 데이터로 표시됩니다.
+API 서버 주소는 `frontend/.env`의 `REACT_APP_API_BASE_URL`로 바꿀 수 있습니다. 모집 공고 목록은 로그인해야 불러옵니다. 동아리 목록과 마이페이지의 스크랩·관심 동아리 영역은 최종 버전에서도 예시 데이터로 표시됩니다.
 
 <br>
 
 ## 🚀 실행 방법
 
+**0. 내려받기** (백엔드 서브모듈까지)
+
 ```bash
-npm install
-cp .env.example .env    # API 주소, 목업 모드 설정
-npm start               # http://localhost:3000
+git clone --recurse-submodules https://github.com/mingging27/ds-explorer-frontend.git
+cd ds-explorer-frontend
 ```
 
-백엔드 없이 화면만 보려면 `.env`에서 `REACT_APP_USE_MOCK=true`로 두고 실행하세요. 활동 소식·모집 공고 화면이 예시 데이터로 뜹니다.
+**1. 백엔드** (Python 3.10 이상)
 
-README의 화면 캡처는 아래처럼 다시 만들 수 있습니다.
+```bash
+cd backend
+python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
+grep -v pywin32 requirements.txt > req.txt && pip install -r req.txt   # pywin32는 Windows 전용
+printf 'SECRET_KEY=change-me\nDEBUG=True\n' > .env                     # 원본 저장소에 예시 파일이 없어 직접 만들어요
+python manage.py migrate
+python manage.py runserver    # http://127.0.0.1:8000
+```
+
+**2. 프론트엔드** (Node 18 이상, 새 터미널)
+
+```bash
+cd frontend
+npm install
+cp .env.example .env          # REACT_APP_API_BASE_URL=http://127.0.0.1:8000
+npm start                     # http://localhost:3000
+```
+
+처음에는 DB가 비어 있어 회원가입부터 해 보면 됩니다. 백엔드 없이 화면만 보려면 `frontend/.env`에서 `REACT_APP_USE_MOCK=true`로 두세요. 활동 소식·모집 공고 화면이 예시 데이터로 뜹니다.
+
+README의 화면 캡처는 `frontend` 폴더에서 아래처럼 다시 만들 수 있습니다.
 
 ```bash
 REACT_APP_USE_MOCK=true npm start          # 터미널 1
 npm install --no-save playwright           # 터미널 2
 npx playwright install chromium
-node scripts/capture-screens.mjs           # docs/screenshots/*.png 생성
+node scripts/capture-screens.mjs           # 저장소 루트의 docs/screenshots/*.png 생성
 ```
 
 <br>
@@ -144,22 +170,29 @@ node scripts/capture-screens.mjs           # docs/screenshots/*.png 생성
 ## 📁 폴더 구조
 
 ```
-src
-├── components      # 헤더, 푸터, 카드·목록 아이템, 필터, 모집 공고 상세 컴포넌트
-├── data            # 동아리 데이터(club.json), 목업 데이터(mockData.js)
-├── img             # 아이콘, 동아리·예시 이미지
-├── lib             # API 주소 설정(api.js), 색상 팔레트
-├── pages           # 라우트별 화면
-├── styles          # 화면별 CSS, styled-components 스타일
-├── App.jsx         # 라우팅
-└── index.js
+.
+├── frontend            # React 앱 (팀 FE 저장소)
+│   └── src
+│       ├── components  # 헤더, 푸터, 카드·목록 아이템, 필터, 모집 공고 상세 컴포넌트
+│       ├── data        # 동아리 데이터(club.json), 목업 데이터(mockData.js)
+│       ├── img         # 아이콘, 동아리·예시 이미지
+│       ├── lib         # API 주소 설정(api.js), 색상 팔레트
+│       ├── pages       # 라우트별 화면
+│       └── styles      # 화면별 CSS, styled-components 스타일
+├── backend             # Django REST Framework API (팀원 작업, 원본 저장소를 서브모듈로 연결)
+│   ├── users           # 회원가입·로그인·프로필
+│   ├── clubs           # 동아리·좋아요·부원
+│   ├── recruit         # 모집 공고·스크랩·지원
+│   ├── news            # 활동 소식
+│   └── project         # 설정, URL
+└── docs                # 정리 기록, 화면 캡처
 ```
 
 <br>
 
 ## 🧹 이 저장소를 정리하며
 
-팀 저장소에는 프론트 코드가 여러 브랜치(`FE`, `newFE`, `FE_minju`, `FE_API`, `FE_jh`)에 나뉘어 있었습니다. 최종 브랜치 `FE_jh`를 기준으로 삼고, 거기에 빠져 있던 `FE_API`의 마지막 커밋(동아리 소개 등록 API)을 합쳤습니다. 또 최종 커밋에서 데모용 데이터로 바뀌어 있던 활동 소식·모집 공고 화면을 다시 API에 연결했습니다. 자세한 근거와 변경 내용은 [docs/MERGE_NOTES.md](docs/MERGE_NOTES.md)에 있습니다.
+팀 저장소에는 프론트 코드가 여러 브랜치(`FE`, `newFE`, `FE_minju`, `FE_API`, `FE_jh`)에 나뉘어 있었습니다. 최종 브랜치 `FE_jh`를 기준으로 삼고, 거기에 빠져 있던 `FE_API`의 마지막 커밋(동아리 소개 등록 API)을 합쳤습니다. 또 최종 커밋에서 데모용 데이터로 바뀌어 있던 활동 소식·모집 공고 화면을 다시 API에 연결했습니다. 백엔드는 원본 저장소를 서브모듈로 연결했고, 프론트가 부르는 회원가입·로그인·조회 API가 실제로 응답하는지 로컬에서 확인했습니다. 자세한 근거와 변경 내용은 [docs/MERGE_NOTES.md](docs/MERGE_NOTES.md)에 있습니다.
 
 <br>
 
