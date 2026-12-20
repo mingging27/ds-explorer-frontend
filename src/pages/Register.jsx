@@ -5,6 +5,7 @@ import Header from "../components/Header";
 import exploreBtn from "../img/exploreBtn.png";
 import backBtn from "../img/backBtn.png";
 import axios from "axios"; // Axios 추가
+import { API_BASE_URL } from "../lib/api";
 
 const Content = styled.div`
   font-family: 'DMSansMedium', sans-serif;
@@ -267,7 +268,7 @@ function Register(props) {
   
     try {
       // Axios POST 요청
-      const response = await axios.post("http://127.0.0.1:8000/users/register/", formData);
+      const response = await axios.post(`${API_BASE_URL}/users/register/`, formData);
       console.log("회원가입 성공:", response.data);
 
       localStorage.setItem("userData", JSON.stringify(response.data)); // 수정된 부분

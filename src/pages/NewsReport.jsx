@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../lib/api";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import paper from "../img/pencil_writing.png";
@@ -66,7 +67,7 @@ function NewsReport() {
     });
 
     try {
-      const response = await axios.post("http://localhost:8000/news/", formData, {
+      const response = await axios.post(`${API_BASE_URL}/news/`, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },

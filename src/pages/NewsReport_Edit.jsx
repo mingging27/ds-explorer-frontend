@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../lib/api";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import paper from "../img/pencil_writing.png";
@@ -68,7 +69,7 @@ function NewsReport_Edit({ match }) {
     });
 
     try {
-      const response = await axios.put(`http://localhost:8000/news/${newsId}/`, formData, {
+      const response = await axios.put(`${API_BASE_URL}/news/${newsId}/`, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
@@ -83,7 +84,7 @@ function NewsReport_Edit({ match }) {
 
   const handleDelete = async () => {
     try {
-      const response = await axios.delete(`http://localhost:8000/news/${newsId}/`);
+      const response = await axios.delete(`${API_BASE_URL}/news/${newsId}/`);
       console.log("활동 기록 삭제 성공:", response.data);
       alert("활동 기록 삭제에 성공했습니다!");
     } catch (error) {

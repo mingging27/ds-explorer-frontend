@@ -2,6 +2,7 @@
 import styled from "styled-components";
 import React, { useState } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../lib/api";
 import likeBtn from "../img/likeBtn.png";
 import likeBtnAfter from "../img/likeBtnAfter.png";
 import lionPic from "../img/clubs_img/lion.jpg";
@@ -136,11 +137,10 @@ function ClubDetail() {
         return;
       }
   
-      console.log("Authorization Token:", token); // 로그로 토큰 확인
   
-      const response = await axios.post(`http://127.0.0.1:8000/clubs/${clubId}/like/`, {}, {
+      const response = await axios.post(`${API_BASE_URL}/clubs/${clubId}/like/`, {}, {
         headers: {
-          Authorization: `Bearer ${token}`,
+          Authorization: `Token ${token}`,
         },
       });
   

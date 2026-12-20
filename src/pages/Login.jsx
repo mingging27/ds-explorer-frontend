@@ -3,6 +3,7 @@ import styled from "styled-components";
 import Header from "../components/Header";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_BASE_URL } from "../lib/api";
 
 //아이디 찾기랑 비밀번호 찾기 링크를 몰라서 find00으로 넣어뒀습니다!
 
@@ -96,10 +97,9 @@ function Login({ setIsLoggedIn }) {
   const handleLogin = async (e) => {
     e.preventDefault(); // 폼 기본 동작 방지
 
-    console.log(email, password);
 
     try {
-      const response = await axios.post("http://127.0.0.1:8000/users/login/", {
+      const response = await axios.post(`${API_BASE_URL}/users/login/`, {
         username: email,
         password: password,
       });

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../lib/api";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import paper from "../img/pencil_writing.png";
@@ -95,7 +96,7 @@ function Recruitment() {
     });
 
     try {
-      const response = await axios.post("http://127.0.0.1:8000/recruit/", formData, {
+      const response = await axios.post(`${API_BASE_URL}/recruit/`, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
           Authorization: `Token ${token}`,

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../lib/api";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import paper from "../img/pencil_writing.png";
@@ -78,7 +79,7 @@ function ClubInfo() {
     };
 
     try {
-      const response = await axios.post("http://localhost:8000/clubs/", formData, {
+      const response = await axios.post(`${API_BASE_URL}/clubs/`, formData, {
         headers: { "Content-Type": "application/json" },
       });
       alert("동아리 정보가 성공적으로 등록되었습니다!");

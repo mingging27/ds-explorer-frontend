@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../lib/api";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import paper from "../img/pencil_writing.png";
@@ -82,7 +83,7 @@ function Recruitment_Edit() {
     });
 
     try {
-      const response = await axios.patch(`http://localhost:3000/recruit/${postId}/`, formData, {
+      const response = await axios.patch(`${API_BASE_URL}/recruit/${postId}/`, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
