@@ -174,7 +174,7 @@ function Main() {
           <Text style={{ fontSize: "40px", fontWeight: "700", marginBottom: "70px" }}>덕성의 동아리, 쉽고 빠르게 탐험하다</Text>
           <Text style={{ fontSize: "70px", fontWeight: "700", marginBottom: "90px" }}>DS Explorer</Text>
           <Button onClick={() => navigate("/clubs")}>
-            <Img src={rocket} alt="로켓이미지" style={{ width: "33px", height: "24px" }} />
+            <Img src={rocket} alt="로켓이미지" style={{ width: "28px", height: "28px", marginRight: "10px" }} />
             탐험하기
           </Button>
         </Left>
